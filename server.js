@@ -1,4 +1,5 @@
 // 1. Initialise Express
+require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 
@@ -9,7 +10,7 @@ const PORT = 5000;
 app.use(express.json());
 
 // 3. Connect to MongoDB
-mongoose.connect("mongodb://localhost:27017/Task_Manager")
+mongoose.connect(process.env.MONGO_URI)
 .then(() => {
     console.log("MongoDB connected successfully!");
 
